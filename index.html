@@ -246,34 +246,6 @@ footer p{max-width:640px;margin:8px auto 0;line-height:1.5}
 .ati svg{width:25px;height:25px}
 .at b{display:block;font:700 16.5px Figtree}
 .at div span{display:block;font-size:14.5px;color:#d9dccb;margin-top:3px;line-height:1.4}
-/* exit popup */
-.salida{position:fixed;inset:0;z-index:60;background:rgba(15,20,10,.78);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
-.salida.on{display:flex;animation:fundoIn .25s ease}
-.salida .caja{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:var(--crema);border-radius:24px;
-  box-shadow:0 30px 70px rgba(0,0,0,.5);text-align:center;animation:cajaIn .35s cubic-bezier(.2,1.3,.4,1)}
-.salida .tope{background:linear-gradient(160deg,#33461f,#26341a);color:#fff;padding:26px 22px 0;border-radius:24px 24px 0 0}
-.salida .espera{display:inline-block;background:var(--rojo);color:#fff;font:800 14px Figtree;letter-spacing:3px;padding:7px 18px;border-radius:30px}
-.salida h3{color:#fff;font-size:clamp(26px,6.5vw,32px);margin-top:12px}
-.salida h3 em{font-style:normal;color:#f2c27b}
-.salida .tope img{width:88%;margin:10px auto -18px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
-.salida .cuerpo{padding:30px 22px 22px}
-.salida ul{list-style:none;display:grid;gap:8px;text-align:left;max-width:320px;margin:0 auto}
-.salida li{display:flex;gap:10px;align-items:center;font-size:15.5px}
-.salida li .ok{width:24px;height:24px}
-.salida li .ok svg{width:14px;height:14px}
-.salida .gar{margin-top:14px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:11px 14px;text-align:left;font-size:14px;color:var(--suave)}
-.salida .gar svg{width:30px;height:30px;color:var(--oro2);flex:none}
-.salida .gar b{color:var(--verde)}
-.salida .precio-s{margin-top:14px;font:600 15px Figtree;color:var(--suave)}
-.salida .precio-s s{color:var(--rojo)}
-.salida .precio-s b{font:800 30px Figtree;color:var(--verde);margin-left:6px;vertical-align:middle}
-.salida .cta{margin-top:12px;padding:17px 20px;font-size:16px}
-.salida .no{display:block;margin:14px auto 0;background:none;border:0;font:600 13.5px Figtree;color:#8d8878;text-decoration:underline;cursor:pointer}
-.salida .x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:700 20px/1 Figtree;cursor:pointer}
-.salida .x:hover{background:rgba(255,255,255,.3)}
-@keyframes fundoIn{from{opacity:0}}
-@keyframes cajaIn{from{opacity:0;transform:translateY(30px) scale(.94)}}
-@media (prefers-reduced-motion:reduce){.salida.on,.salida .caja{animation:none}}
 /* lightbox */
 .lb{position:fixed;inset:0;background:rgba(15,20,10,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
 .lb.on{display:flex}
@@ -587,28 +559,6 @@ footer p{max-width:640px;margin:8px auto 0;line-height:1.5}
   </div>
 </footer>
 
-<div class="salida" id="salida" role="dialog" aria-modal="true" aria-labelledby="salida-tit">
-  <div class="caja">
-    <button class="x" aria-label="Cerrar">×</button>
-    <div class="tope">
-      <span class="espera">¡ESPERA!</span>
-      <h3 id="salida-tit">No te vayas sin tus <em>150 almuerzos</em></h3>
-      <img src="img/hero.webp" alt="Recetario 150 Almuerzos Fitness y sus 3 bonos" width="1200" height="887" loading="lazy">
-    </div>
-    <div class="cuerpo">
-      <ul>
-        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>150 recetas</b> con calorías y macros</span></li>
-        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>+3 bonos gratis</b> (valor US$ 45)</span></li>
-        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Acceso <b>inmediato</b> por WhatsApp</span></li>
-      </ul>
-      <div class="gar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.5 2.5 4.6-4.8"/></svg><span><b>Pruébalo sin riesgo por 7 días.</b> Si no te gusta, te devolvemos el 100% de tu dinero.</span></div>
-      <div class="precio-s">De <s>US$ 97</s> por solo <b>US$ 7</b></div>
-      <a class="cta" data-checkout="completo" href="#">Sí, quiero mis 150 almuerzos</a>
-      <button class="no">No, gracias. Prefiero seguir comiendo lo mismo.</button>
-    </div>
-  </div>
-</div>
-
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Receta ampliada"><button aria-label="Cerrar">×</button><img alt=""></div>
 
 <script>
@@ -661,33 +611,6 @@ try {
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: .4 }).observe(car);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     setInterval(() => { if (visible && Date.now() > hasta && !lb.classList.contains("on")) ir(idx() + 1); }, 3000);
-})();
-// exit popup: aparece una sola vez por visita
-(() => {
-  const pop = document.getElementById("salida");
-  // se guarda con fecha: después de verlo (o de ir al checkout) no vuelve a aparecer en 24 horas
-  const DIA = 24 * 60 * 60 * 1000;
-  const leer = k => { try { const t = +localStorage.getItem(k); return t && Date.now() - t < DIA; } catch (e) { return false; } };
-  const guardar = k => { try { localStorage.setItem(k, String(Date.now())); } catch (e) {} };
-  let listo = false;                       // solo después de 45 segundos leyendo la página
-  setTimeout(() => { listo = true; }, 45000);
-  const abrir = () => {
-    if (!listo || leer("salida_vista") || leer("fue_checkout") || document.getElementById("lb").classList.contains("on")) return;
-    guardar("salida_vista"); pop.classList.add("on"); document.body.style.overflow = "hidden";
-  };
-  const cerrar = () => { pop.classList.remove("on"); document.body.style.overflow = ""; };
-  pop.querySelector(".x").addEventListener("click", cerrar);
-  pop.querySelector(".no").addEventListener("click", cerrar);
-  pop.addEventListener("click", e => { if (e.target === pop) cerrar(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
-  document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => guardar("fue_checkout")));
-  // computadora: el mouse sale por arriba de la ventana (hacia la pestaña o el botón de cerrar)
-  document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) abrir(); });
-  // celular: la persona cambia de pestaña o de app y vuelve (ya no se abre al hacer scroll)
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && matchMedia("(pointer:coarse)").matches) abrir();
-  });
-  window.abrirSalida = () => { listo = true; abrir(); };   // para probar
 })();
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
 document.querySelectorAll("#carrusel .card button").forEach(b => b.addEventListener("click", () => {
