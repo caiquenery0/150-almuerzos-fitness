@@ -665,10 +665,12 @@ try {
 // exit popup: aparece una sola vez por visita
 (() => {
   const pop = document.getElementById("salida");
-  const leer = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
-  const guardar = k => { try { sessionStorage.setItem(k, "1"); } catch (e) {} };
-  let listo = false;                       // no molestar en los primeros segundos
-  setTimeout(() => { listo = true; }, 6000);
+  // se guarda con fecha: después de verlo (o de ir al checkout) no vuelve a aparecer en 24 horas
+  const DIA = 24 * 60 * 60 * 1000;
+  const leer = k => { try { const t = +localStorage.getItem(k); return t && Date.now() - t < DIA; } catch (e) { return false; } };
+  const guardar = k => { try { localStorage.setItem(k, String(Date.now())); } catch (e) {} };
+  let listo = false;                       // solo después de 45 segundos leyendo la página
+  setTimeout(() => { listo = true; }, 45000);
   const abrir = () => {
     if (!listo || leer("salida_vista") || leer("fue_checkout") || document.getElementById("lb").classList.contains("on")) return;
     guardar("salida_vista"); pop.classList.add("on"); document.body.style.overflow = "hidden";
@@ -681,15 +683,7 @@ try {
   document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => guardar("fue_checkout")));
   // computadora: el mouse sale por arriba de la ventana (hacia la pestaña o el botón de cerrar)
   document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) abrir(); });
-  // celular: sube rápido la página después de haber bajado bastante
-  let ultY = scrollY, ultT = Date.now(), maxY = 0;
-  addEventListener("scroll", () => {
-    const y = scrollY, t = Date.now(); maxY = Math.max(maxY, y);
-    const vel = (ultY - y) / Math.max(1, t - ultT);   // px/ms hacia arriba
-    if (matchMedia("(pointer:coarse)").matches && maxY > innerHeight * 2.5 && vel > 2.2 && y > 300) abrir();
-    ultY = y; ultT = t;
-  }, { passive: true });
-  // celular: la persona cambia de pestaña o de app y vuelve
+  // celular: la persona cambia de pestaña o de app y vuelve (ya no se abre al hacer scroll)
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && matchMedia("(pointer:coarse)").matches) abrir();
   });
